@@ -1,0 +1,25 @@
+@if (contact) {
+  <div style="max-width: 400px; margin: 2rem auto; padding: 2rem; border: 1px solid #eee; border-radius: 8px; background: #fafbfc;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+      <span style="font-weight: bold; font-size: 1.2rem;">Contact Details</span>
+    </div>
+    <div style="margin-bottom: 1rem;">
+      <label style="display: block; margin-bottom: 0.25rem;">Name:</label>
+      <div style="width: 100%; padding: 0.5rem; margin-bottom: 0.25rem; background: #fff; border-radius: 4px; border: 1px solid #ddd;">{{ contact.name || 'No provided details' }}</div>
+    </div>
+    <div style="margin-bottom: 1rem;">
+      <label style="display: block; margin-bottom: 0.25rem;">Email:</label>
+      <div style="width: 100%; padding: 0.5rem; margin-bottom: 0.25rem; background: #fff; border-radius: 4px; border: 1px solid #ddd;">{{ contact.email || 'No provided details' }}</div>
+    </div>
+    <div style="margin-bottom: 1.5rem;">
+      <label style="display: block; margin-bottom: 0.25rem;">Phone:</label>
+      <div style="width: 100%; padding: 0.5rem; margin-bottom: 0.25rem; background: #fff; border-radius: 4px; border: 1px solid #ddd;">{{ contact.phone || 'No provided details' }}</div>
+    </div>
+    <button (click)="goBackToContacts()" style="width: 100%; padding: 0.75rem; font-size: 1rem; background: #1976d2; color: #fff; border: none; border-radius: 4px;">Back to List</button>
+  </div>
+} @else {
+  <div style="max-width: 400px; margin: 2rem auto; padding: 2rem; border: 1px solid #eee; border-radius: 8px; background: #fafbfc; text-align: center;">
+    <p>Contact not found.</p>
+    <button (click)="goBackToContacts()" style="width: 100%; padding: 0.75rem; font-size: 1rem; background: #1976d2; color: #fff; border: none; border-radius: 4px;">Back to List</button>
+  </div>
+}

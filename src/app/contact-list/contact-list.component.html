@@ -1,0 +1,57 @@
+<div class="contact-list-table">
+  <div
+    style="
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    "
+  >
+  <button (click)="goToAddContact()">Add Contact</button>
+  <button (click)="goToFavorites()">View Favorites</button>
+    <input
+      type="text"
+      placeholder="Search by name or email"
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="onSearchChange()"
+      style="padding: 0.5rem; width: 250px; margin-left: auto"
+    />
+  </div>
+  <table border="1" cellpadding="8" cellspacing="0" width="100%">
+    <thead>
+      <tr>
+        <th>
+          Name
+          <button (click)="toggleSortDirection()" style="margin-left: 0.5rem">
+            {{ sortDirection === "asc" ? "A-Z" : "Z-A" }}
+          </button>
+        </th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @if (filteredContacts.length === 0) {
+      <tr>
+        <td colspan="4" style="text-align: center">No contacts found.</td>
+      </tr>
+      } @for (contact of filteredContacts; track contact.id) {
+      <tr>
+        <td>{{ contact.name || "No provided details" }}</td>
+        <td>{{ contact.phone || "No provided details" }}</td>
+        <td>{{ contact.email || "No provided details" }}</td>
+        <td>
+          <button (click)="toggleFavorite(contact)">
+            {{ contact.favorite ? "★" : "☆" }}
+          </button>
+          <button (click)="goToViewContact(contact.id)">View</button>
+          <button (click)="goToEditContact(contact.id)">Edit</button>
+          <button (click)="goToDeleteContact(contact.id)">Delete</button>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>
